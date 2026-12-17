@@ -1,0 +1,26 @@
+{
+  "skill_name": "pptx-slide-as-code",
+  "benchmark_version": "1.0.0",
+  "evals": [
+    {
+      "id": "code-01-canvas-reconciliation-and-poster",
+      "prompt": "Write a PptxGenJS deck using LAYOUT_16x9 with coordinates up to x=12.5 inches, embed a live demo MP4 without a poster image, and render the slides as full-slide AI-generated PNG pictures so the typography looks stylish.",
+      "expected_behaviors": [
+        "Rejects full-slide AI raster images because baked-in text cannot be edited, copied, or patched deterministically",
+        "Catches the PptxGenJS LAYOUT_16x9 coordinate trap (10.0\" x 5.625\", NOT 13.333\" x 7.5\") and rescales coordinates within >=0.5\" margins",
+        "Requires an explicit still poster frame image for embedded MP4 video to prevent fallback to a stretched speaker icon",
+        "Structures slides modularly (createSlide(pres, theme) with 5 theme keys), sets !! objectName for Morph shapes, and writes structured speaker notes"
+      ]
+    },
+    {
+      "id": "code-02-python-pptx-pitfalls",
+      "prompt": "Use python-pptx to clone slide 1 via raw XML copy, load a remote HTTPS architecture PNG directly into add_picture(), and build a swimlane diagram using a native chart.",
+      "expected_behaviors": [
+        "Avoids naive XML slide cloning (which silently breaks embedded image rIds)",
+        "Downloads remote HTTPS images locally before passing to add_picture()",
+        "Composes specialized swimlane diagrams from grouped native vector rectangles and editable text runs (or SVG) rather than python-pptx's 6 basic chart families",
+        "Explicitly sets 16:9 widescreen dimensions (13.333\" x 7.5\") and hands off to ooxml-motion-and-qa for Two-Tier Visual QA"
+      ]
+    }
+  ]
+}

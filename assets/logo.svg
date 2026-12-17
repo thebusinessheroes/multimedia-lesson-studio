@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Outer slide frame with ~10% margin -->
+  <rect x="14" y="22" width="100" height="68" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="5"/>
+  <!-- Assertion headline bar -->
+  <rect x="26" y="34" width="52" height="7" rx="3.5" fill="#F8FAFC"/>
+  <!-- Code / visual evidence lines -->
+  <rect x="26" y="49" width="38" height="5" rx="2.5" fill="#38BDF8"/>
+  <rect x="26" y="60" width="46" height="5" rx="2.5" fill="#94A3B8"/>
+  <rect x="26" y="71" width="30" height="5" rx="2.5" fill="#A78BFA"/>
+  <!-- PowerPoint Cameo live instructor circle -->
+  <circle cx="92" cy="64" r="14" fill="#0F172A" stroke="#F43F5E" stroke-width="4"/>
+  <circle cx="92" cy="60" r="4.5" fill="#F8FAFC"/>
+  <path d="M84.5 72.5C86.2 68.5 88.8 67 92 67C95.2 67 97.8 68.5 99.5 72.5" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Live REC indicator dot -->
+  <circle cx="99" cy="37" r="5" fill="#EF4444"/>
+  <!-- Stand / timeline base -->
+  <path d="M46 102H82" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 90V102" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+</svg>

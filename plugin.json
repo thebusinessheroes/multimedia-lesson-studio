@@ -1,0 +1,18 @@
+{
+  "name": "multimedia-lesson-studio",
+  "displayName": "Multimedia Lesson Studio",
+  "description": "End-to-end multimedia PowerPoint lesson engineering OS by Business Heroes® with 3 specialist subagents, 4 procedural skills, CTML/Assertion-Evidence pedagogy, deterministic !! OOXML Morph and <p:timing> scripts, Two-Tier Visual QA, and OBS/FERPA live recording workflows.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Business Heroes®",
+    "url": "https://thebusinessheroes.com"
+  },
+  "homepage": "https://thebusinessheroes.com",
+  "repository": "https://github.com/thebusinessheroes/multimedia-lesson-studio",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design an Assertion-Evidence lesson outline.json with 3-state Cameo choreography, POE code audits, and Peer Instruction polls",
+    "Compile a modular python-pptx or PptxGenJS deck with deterministic !! Morph transitions, click-paced <p:timing>, and Two-Tier Visual QA",
+    "Build a live teaching runbook with Presenter View shortcuts, Zoom/Teams/Meet settings, OBS 4-track Hybrid MP4 routing, and FERPA reuse steps"
+  ]
+}

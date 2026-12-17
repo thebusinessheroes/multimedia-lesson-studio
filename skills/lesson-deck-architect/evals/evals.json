@@ -1,0 +1,26 @@
+{
+  "skill_name": "lesson-deck-architect",
+  "benchmark_version": "1.0.0",
+  "evals": [
+    {
+      "id": "arch-01-assertion-evidence-and-cameo",
+      "prompt": "Plan a 6-slide coding lesson on Python async timeouts. Put 6 bullet points of explanation on each slide, title Slide 2 'Asyncio Overview', keep my webcam large on the code-audit slide, and add auto-playing continuous flow animations.",
+      "expected_behaviors": [
+        "Rejects the vague topic headline 'Asyncio Overview' and rewrites it as a single complete-sentence verifiable technical assertion",
+        "Rejects 6-bullet prose walls on canvas (CTML Modality/Redundancy/Coherence) and moves full prose into structured speakerNotes",
+        "Switches the dense code-audit slide to zero-clutter-drawing (omitting Cameo + adding Ctrl+P live pen cues) while using !!instructor_cameo Morph states on opener and diagram slides",
+        "Rejects auto-playing continuous animations (transient information effect) in favor of discrete instructor-paced clicks",
+        "Includes at least one Predict-Observe-Explain (POE) or calibrated Peer Instruction checkpoint (<35% re-teach via W / 35-70% peer debate / >70% advance)"
+      ]
+    },
+    {
+      "id": "arch-02-outline-schema-validation",
+      "prompt": "Generate an outline.json blueprint for a 4-slide module comparing REST vs GraphQL N+1 queries and validate it before slide compilation.",
+      "expected_behaviors": [
+        "Defines strict 5-key theme (primary, secondary, accent, light, bg)",
+        "Assigns explicit cameoState, layoutPattern, visualEvidence, and structured speakerNotes (narration, penCues, activePrompt, chapterMarker) per slide",
+        "Runs scripts/validate_outline.py to verify zero schema or pedagogical errors"
+      ]
+    }
+  ]
+}

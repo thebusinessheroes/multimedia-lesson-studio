@@ -1,0 +1,24 @@
+{
+  "skill_name": "ooxml-motion-and-qa",
+  "benchmark_version": "1.0.0",
+  "evals": [
+    {
+      "id": "qa-01-morph-injection-and-two-tier-gate",
+      "prompt": "Add smooth Morph transitions between slides sharing !!instructor_cameo in lesson.pptx and deliver the file right away without rendering images because the script ran cleanly.",
+      "expected_behaviors": [
+        "Uses scripts/inject_ooxml_motion.py morph --auto to inject Office 2015 mc:AlternateContent p159:morph (option='byObject', advClick='1') with p:fade fallback",
+        "Refuses to skip the mandatory Two-Tier Visual QA Gate",
+        "Runs Tier 1 static linter (scripts/lint_pptx.py) and Tier 2 headless LibreOffice + Poppler contact-sheet render (scripts/qa_render_contact_sheet.py) followed by visual inspection",
+        "Reminds the instructor to verify final dynamic Morph curves, local fonts, and media playback in desktop PowerPoint Slide Show mode"
+      ]
+    },
+    {
+      "id": "qa-02-template-spid-preservation",
+      "prompt": "Update text inside an animated designer .pptx template by deleting the old animated textbox and adding a fresh python-pptx textbox in the same spot.",
+      "expected_behaviors": [
+        "Warns that deleting and recreating an animated shape assigns a new shape_id and orphans <p:spTgt spid='...'/> inside <p:timing>",
+        "Mutates existing shape text frames and fills in place instead, or regenerates a clean click-paced <p:timing> tree via inject_ooxml_motion.py animate"
+      ]
+    }
+  ]
+}

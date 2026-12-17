@@ -1,0 +1,21 @@
+# macOS metadata & AppleDouble sidecars
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local env, temp renders & sample decks
+.env
+.env.*
+*.log
+.tmp/
+qa_frames/
+*.pptx
+*.pdf

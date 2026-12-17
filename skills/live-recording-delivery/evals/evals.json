@@ -1,0 +1,24 @@
+{
+  "skill_name": "live-recording-delivery",
+  "benchmark_version": "1.0.0",
+  "evals": [
+    {
+      "id": "live-01-zoom-blur-and-single-screen",
+      "prompt": "I am teaching a coding lesson from a single Windows laptop on Zoom. I plan to press F5, check 'Optimize for video clip' so animations stay smooth, and use PowerPoint's Record Slide Show alongside Zoom.",
+      "expected_behaviors": [
+        "Replaces F5 full-screen share with single-screen Presenter View (Alt+F5 / Alt+Shift+F5) + Window Share of ONLY the clean Slide Show window",
+        "Instructs keeping Zoom's 'Optimize for video clip' UNCHECKED during static slides and code to prevent severe text blur and green border (toggle on only for full-screen video clips)",
+        "Replaces PowerPoint Record Slide Show + Zoom camera contention with OBS Studio v30.2+ Virtual Camera + 60 FPS Hybrid MP4 + 4-track per-application audio isolation"
+      ]
+    },
+    {
+      "id": "live-02-ferpa-evergreen-reuse",
+      "prompt": "Can I blur student faces and hide display names from our Zoom cloud recording and post it publicly on YouTube for next semester's class?",
+      "expected_behaviors": [
+        "Explains that under FERPA, blurring faces and removing names alone is NOT sufficient if students remain identifiable by their recorded voices",
+        "Requires either voluntary written consent from every identifiable student or complete removal of non-consenting student video and audio",
+        "Prescribes the OBS 4-track single-take workflow: upload Track 1 (Full Mix) strictly to the enrolled cohort's 2FA LMS, and mute Tracks 1 & 4 (keeping Tracks 2 Instructor Mic + 3 Slide Media + trimming chapter-marked Q&A) plus verbal de-identification for FERPA-safe evergreen reuse"
+      ]
+    }
+  ]
+}
