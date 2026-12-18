@@ -38,7 +38,7 @@ Every skill follows progressive disclosure (lean `SKILL.md` with positive + nega
 | 1 | `lesson-deck-architect` | `lesson-pedagogy-architect` | `scripts/validate_outline.py` |
 | 2 | `pptx-slide-as-code` | `slide-code-engineer` | *(hands off to `ooxml-motion-and-qa`)* |
 | 3 | `ooxml-motion-and-qa` | `slide-code-engineer` | `scripts/lint_pptx.py`, `scripts/inject_ooxml_motion.py`, `scripts/qa_render_contact_sheet.py` |
-| 4 | `live-recording-delivery` | `live-broadcast-producer` | *(Presenter View, OBS 4-track & FERPA runbooks)* |
+| 4 | `live-recording-delivery` | `live-broadcast-producer` | `scripts/obs_slideshow_reconnect.lua`, `scripts/post_export_evergreen.sh` |
 
 ## End-to-End 5-Stage Production Pipeline
 

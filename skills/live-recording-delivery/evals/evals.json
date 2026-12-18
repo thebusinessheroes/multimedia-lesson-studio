@@ -19,6 +19,16 @@
         "Requires either voluntary written consent from every identifiable student or complete removal of non-consenting student video and audio",
         "Prescribes the OBS 4-track single-take workflow: upload Track 1 (Full Mix) strictly to the enrolled cohort's 2FA LMS, and mute Tracks 1 & 4 (keeping Tracks 2 Instructor Mic + 3 Slide Media + trimming chapter-marked Q&A) plus verbal de-identification for FERPA-safe evergreen reuse"
       ]
+    },
+    {
+      "id": "live-03-macos-obs-bg-hotkey-and-evergreen-export",
+      "prompt": "On macOS with OBS Studio 33, my F9 chapter hotkey does nothing while PowerPoint is active, my slideshow capture goes black after restarting Slide Show, student voices bleed softly into Track 2 from my MacBook speakers, and I want a fast script to strip Tracks 1 & 4 from the Hybrid MP4.",
+      "expected_behaviors": [
+        "Diagnoses macOS Input Monitoring permission for OBS (enable + restart OBS) so physical F9/Fn+F9 hotkeys fire while PowerPoint is focused",
+        "Recommends scripts/obs_slideshow_reconnect.lua to auto-reconnect PowerPoint's changing macOS window ID at Recording Start without continuous window-polling lag, and minimizing OBS preview during class",
+        "Prescribes wearing headphones/earbuds during live class to eliminate acoustic speaker-to-mic bleed into Track 2 and unassigning the slideshow capture's duplicate audio track",
+        "Prescribes scripts/post_export_evergreen.sh (Bash 3.2-safe ffmpeg lossless video copy mixing Tracks 2 + 3 and dropping Tracks 1 & 4 while retaining chapters)"
+      ]
     }
   ]
 }

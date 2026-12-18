@@ -30,7 +30,7 @@ For complete Windows/macOS shortcut tables, platform-specific audio quirks, Stre
 - **Video Play/Pause, Bookmark Seek & ±0.25s Frame Step (Win):** `Alt+P` / `Alt+End` / `Alt+Shift+Left|Right`
 
 ### Conferencing Platform Transmission Rules (Prevent Blurry Code!)
-- **Zoom:** Window Share the Slide Show window -> enable **Share sound** (`Stereo high-fidelity`) -> **KEEP "Optimize for video clip" UNCHECKED** during static slides and code! (Leaving it checked aggressively blurs static code text and adds a green border; toggle ON strictly for full-screen motion clips and uncheck immediately after.)
+- **Zoom:** Window Share the Slide Show window -> enable **Share sound** (`Stereo high-fidelity`) -> **KEEP "Optimize for video clip" UNCHECKED** during static slides and code! (Leaving it checked aggressively blurs static code text and adds a green border; toggle ON strictly for full-screen motion clips and uncheck immediately after.) If presenting slides via **OBS Virtual Camera** instead of Window Share, enable HD + Original Ratio and click **Spotlight for Everyone** so students do not receive a downscaled gallery tile.
 - **Microsoft Teams:** Present via **Share > PowerPoint Live** (vector streaming at low bandwidth, unified notes + chat via `Ctrl+Shift+X`, inherits Teams camera background into Cameo). **Lock private attendee navigation** during POE prediction slides (or use Window Share when strict reveal gating is mandatory).
 - **Google Meet:** Presenting a **Chrome Tab** (PowerPoint for Web) delivers crisp 1080p @ 30 FPS with automatic tab audio and up to 10 co-presenters. If presenting desktop PowerPoint via Window/Entire Screen for frame-stepping shortcuts, system audio requires **Chrome 142+ on Win 11 / macOS 14.2+**, defaults to OFF on every share, and is unavailable when adaptive merged audio is active.
 
@@ -42,12 +42,12 @@ Never rely solely on Zoom/Teams/Meet cloud recordings (low FPS, irreversibly mix
    - Add physical camera as `Video Capture Device` -> click gear beside **Start Virtual Camera** -> set output to that camera source/scene -> start Virtual Camera.
    - Select **OBS Virtual Camera** inside BOTH PowerPoint Cameo (`Alt+X`) and Zoom/Teams/Meet (zero hardware lockups).
 2. **Capture Clean Slide Show at 60 FPS in Hybrid MP4:**
-   - Add `Window Capture` (or secondary `Display Capture`) targeting **only** the clean PowerPoint Slide Show window at `1920×1080` or `4K 60 FPS` (keeps participant grids/chat off the master video).
-   - `Settings > Output > Recording (Advanced)` -> **Hybrid MP4** (OBS 30.2+, crash-resilient; or MKV + lossless remux to MP4).
+   - Add `Window Capture` / `macOS Screen Capture` targeting **only** the clean PowerPoint Slide Show window at `1920×1080` or `4K 60 FPS` (unassign the capture source's own audio so PowerPoint audio is not duplicated). Load [obs_slideshow_reconnect.lua](./scripts/obs_slideshow_reconnect.lua) in `Tools > Scripts` so OBS auto-reconnects PowerPoint's changing macOS window ID at Recording Start without continuous window-polling lag.
+   - `Settings > Output > Recording (Advanced)` -> **Hybrid MP4** (OBS 30.2+/33+, crash-resilient; Apple VT H.264 on macOS or NVENC/x264; or MKV + lossless remux). Minimize OBS while teaching to cut preview rendering lag while keeping recording and Virtual Camera active.
 3. **Tag Modules Live with Chapter Markers:**
-   - Bind hotkey for **Add Chapter Marker** (or install `StreamUP Chapter Marker Manager` dock) and tap at every assertion/POE/Q&A boundary. Embeds chapters in Hybrid MP4 and exports DaVinci Resolve EDLs, Premiere/FCP XML, and LMS/YouTube timestamps.
-4. **Isolate Four Audio Tracks (Disable Global Desktop Audio!):**
-   - Disable global `Desktop Audio` in `Settings > Audio`. Add per-app sources (`Application Audio Capture` on Win 10 v2004+/11; `macOS Audio Capture` on macOS 13+ / OBS 30+):
+   - Bind a physical hotkey (e.g., `F9` / `Fn+F9` on Mac) for **Add Chapter Marker** (or install `StreamUP Chapter Marker Manager` dock) and tap at every assertion/POE/Q&A boundary. On macOS, enable **Input Monitoring** for OBS and restart OBS so physical background hotkeys fire while PowerPoint is focused; always stop recording cleanly so markers finalize.
+4. **Isolate Four Audio Tracks (Disable Global Desktop Audio + Wear Headphones!):**
+   - Disable global `Desktop Audio` in `Settings > Audio` and **wear headphones/earbuds** during live class so meeting speakers cannot acoustically bleed student voices into Track 2. Add per-app sources (`Application Audio Capture` on Win 10 v2004+/11; `macOS Audio Capture` on macOS 13+ / OBS 30+):
      - **Track 1:** Full Cohort Mix (`Instructor Mic` + `Slide/Browser Media` + `Meeting Student Audio`)
      - **Track 2:** Clean `Instructor Mic` only (for AI cleanup & accurate transcription)
      - **Track 3:** Clean `PowerPoint / Browser Sandbox Audio` only
@@ -56,7 +56,11 @@ Never rely solely on Zoom/Teams/Meet cloud recordings (low FPS, irreversibly mix
 ## 3. FERPA Compliance & Single-Take Evergreen Reuse
 
 - **Legal Boundary (20 U.S.C. § 1232g; 34 C.F.R. § 99.3 & § 99.33(a)):** An instructor-only recording is **not** a student education record. Any identifiable student **voice**, webcam, display name, or presentation **is** protected. **Blurring faces/names alone does NOT satisfy FERPA if a student's voice remains identifiable.**
-- **Live Habits:** Set `Participant Video to Off` by default; practice **verbal de-identification** (never say student names aloud when reading chat waterfalls/polls); cluster open-mic Q&A into chapter-marked blocks.
+- **Live Habits:** Set `Participant Video to Off` by default; wear headphones; practice **verbal de-identification** (never say student names aloud when reading chat waterfalls/polls); cluster open-mic Q&A into chapter-marked blocks.
 - **Single-Take Dual Publishing:**
   1. **Enrolled Cohort Replay (Immediate):** Upload raw Hybrid MP4 (playing **Track 1**) strictly inside an institutionally governed 2FA LMS (Canvas + Panopto/Kaltura or institutional Google Shared Drive) — never an unrestricted link or public YouTube.
-  2. **FERPA-Safe Evergreen Lesson (Next Semester / Public):** Drop Hybrid MP4 into your editor -> **mute Tracks 1 & 4** -> keep **Tracks 2 + 3** + 60 FPS slide/Cameo video -> trim chapter-marked open-Q&A pauses -> export studio-clean, privacy-compliant evergreen master.
+  2. **FERPA-Safe Evergreen Lesson (Next Semester / Public):** Run the bundled 1-command exporter (Bash 3.2+ safe, lossless 60 FPS video copy, retains chapters, drops Tracks 1 & 4):
+     ```bash
+     bash scripts/post_export_evergreen.sh raw_obs_hybrid.mp4 --trim-end HH:MM:SS -o lesson_evergreen.mp4
+     ```
+     *(Stream-copy trimming snaps to keyframes; for frame-exact Q&A edits, drop into your NLE, mute Tracks 1 & 4, retain Tracks 2 + 3, and review Track 2 for any spoken student PII.)*

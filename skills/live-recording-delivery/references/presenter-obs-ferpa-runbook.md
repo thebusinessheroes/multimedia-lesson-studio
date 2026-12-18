@@ -48,10 +48,12 @@
 [Zoom/Teams/Meet] ──► App Audio Capture ──► Track 1 (Mix) + Track 4 (Student Voices - Mute for Reuse)
 ```
 
-### Chapter Markers & NLE Export
-- Bind `Add Chapter Marker` in `OBS Settings > Hotkeys` or install **StreamUP Chapter Marker Manager**.
-- Tap at every major assertion, POE exercise, and open-Q&A start/end.
-- Note: DaVinci Resolve parses native Hybrid MP4 chapters inconsistently — export color-coded **EDL** from StreamUP for DaVinci Resolve, XML for Premiere/Final Cut, and timestamp lists for YouTube/LMS.
+### Chapter Markers, macOS OBS 33+ Field Hardening & NLE Export
+- Bind a physical key (`F9` / `Fn+F9` on Mac keyboards with media keys) to `Add Chapter Marker` in `OBS Settings > Hotkeys` or install **StreamUP Chapter Marker Manager**.
+- **macOS Background Hotkey Permission:** Enable **System Settings > Privacy & Security > Input Monitoring** for OBS and restart OBS so physical `F9` presses write chapter markers even while PowerPoint is the active foreground window. Always stop recording cleanly so Hybrid MP4 finalizes chapter atoms.
+- **Zero-Lag Slideshow Reconnection:** PowerPoint assigns a fresh macOS window ID every time Slide Show starts. Load `scripts/obs_slideshow_reconnect.lua` (`Tools > Scripts`) to reconnect automatically on `OBS_FRONTEND_EVENT_RECORDING_STARTING` without continuous window-enumeration polling loops. Minimize the OBS window during class to minimize preview rendering lag (~1% vs. elevated frame lag under active UI rendering), and unassign the slideshow window capture's own audio track to avoid duplicating PowerPoint audio.
+- **Acoustic Bleed Prevention:** Wear headphones/earbuds during live Zoom/Teams/Meet sessions so student audio playing from laptop speakers does not bleed acoustically into Track 2 (Instructor Mic).
+- **1-Command Evergreen Export (`scripts/post_export_evergreen.sh`):** Uses macOS Bash 3.2-safe array expansion (`${TRIM_ARGS[@]+"${TRIM_ARGS[@]}"}`), lossless `-c:v copy`, mixes Tracks 2 + 3 (`amix=normalize=0`), drops Tracks 1 & 4, and retains chapter markers. Note: stream-copy trimming snaps to keyframes (~2s intervals); for frame-exact cuts in DaVinci Resolve, import the color-coded **EDL** from StreamUP (since Resolve parses native Hybrid MP4 chapters inconsistently), or XML for Premiere/Final Cut.
 
 ## 5. FERPA Single-Take Privacy Checklist
 
